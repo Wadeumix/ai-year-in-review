@@ -64,7 +64,7 @@
 - `chapters` 1年を2〜4つの時期に分けた章 `[{"when":"MAY–JUN","title":"20字以内","items":["15字以内",…最大5件]}]`。時期が分からない場合は when を null にして、取り組みのまとまりごとに章を分ける
 - `faces` 利用者が名乗った役割・肩書き（最大6件、各10字以内）
 - `memory` `{"projects":覚えている取り組みの件数,"fields":分野の数,"fields_note":"分野名（30字以内）","rules":["利用者がAIに伝えた応答のこだわり（各15字以内、最大5件）"],"todo":これからやる・保留中と話したことの件数}`
-- `strength` AIから見た利用者の強み `{"title":"強みを一言で（24字以内）","points":["強みのポイント（各12字以内、最大3件）"],"review":"AIからの評価（60字以内）","advice":"AIからの助言（60字以内）"}`。メモリーや会話にある事実をもとに書く
+- `strength` AIから見た利用者の強み `{"title":"「あなたの強みは、」に続く言葉（24字以内）","points":["強みのポイント（各12字以内、最大3件）"],"review":"AIからの評価（60字以内）","advice":"AIからの助言（60字以内）"}`。title はカードで「あなたの強みは、〜」と表示されるので、「あなたの強みは」を含めず、「〜の力」「〜力」で終わらせない（例：「思いついたことを、その日のうちに形にすること」）。メモリーや会話にある事実をもとに書く
 - `images_generated` null のままにする（利用者が自分で画像の一覧を数えて書き込む）
 
 ## カードのHTML
@@ -72,7 +72,7 @@
 カードを描く本体は、下のHTMLが読み込む `cards.js` にある。HTMLは短いが、これで完成形。`__DATA__` だけを置き換える。
 
 - 表示機能が外部のスクリプトを読み込めない場合（Claudeのアーティファクトなど）は、次のURLから `cards.js` の中身を取得し、`<script src="…cards.js"></script>` の代わりに `<script>` と `</script>` の間へそのまま入れる。
-  https://raw.githubusercontent.com/Wadeumix/ai-year-in-review/927789c2aedd019cb6b5809d5188d115405f4dfc/cards.js
+  https://raw.githubusercontent.com/Wadeumix/ai-year-in-review/cd0bab98824f3130cc3712e0989a0c68383222ee/cards.js
 
 ```html
 <!DOCTYPE html>
@@ -87,7 +87,7 @@
 <script type="application/json" id="yr-data">
 __DATA__
 </script>
-<script src="https://cdn.jsdelivr.net/gh/Wadeumix/ai-year-in-review@927789c2aedd019cb6b5809d5188d115405f4dfc/cards.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/Wadeumix/ai-year-in-review@cd0bab98824f3130cc3712e0989a0c68383222ee/cards.js"></script>
 </body>
 </html>
 ```
