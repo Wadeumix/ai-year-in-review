@@ -171,7 +171,10 @@ function fitAll(){
         if(Math.abs(ns-sc)<0.004&&hh*sc<=max+1)break;
         sc=ns;
       }
-      if(fb.scrollHeight*sc>max)sc=max/fb.scrollHeight;
+      /* 倍率と横幅を必ず一致させてから、高さが収まるまで縮めるだけの確認をする */
+      fb.style.width=(100/sc)+"%";
+      var hf=fb.scrollHeight;
+      for(var k=0;k<10&&hf*sc>max;k++){sc=sc*Math.max(0.9,max/(hf*sc))*0.998;fb.style.width=(100/sc)+"%";hf=fb.scrollHeight;}
       if(Math.abs(sc-1)<0.01){fb.style.transform="";fb.style.width="";}
       else{fb.style.transform="scale("+sc+")";}
     }
