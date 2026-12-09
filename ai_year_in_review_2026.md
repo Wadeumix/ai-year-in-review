@@ -17,7 +17,9 @@
 ## 手順
 - 最初に質問しない。入力フォーム、選択肢、確認画面も出さない。会話の記録を正確に集計できなくても、それを理由に止まらない。
 - メモリー（覚えている利用者の情報）、参照できる過去の会話、いまの会話から、分かる範囲だけで材料を集める。
-- 分からない項目は空欄（null か空の配列）にしたまま、先にカードを完成させて出す。空欄の項目はカードに表示されないので、それで問題ない。
+- メモリーや過去の会話に書かれている内容（呼び名、テーマ名、取り組み名、肩書き、こだわり、時期ごとの出来事）は、事実としてそのまま使ってよい。これは推測ではない。空欄だらけで出さず、メモリーにあるものは入れる。
+- 空欄にするのは、件数・日時・回数のような「数」が確かめられない場合だけ。数が分からなくても、名前や内容が分かる項目は入れる（例：テーマは count なしで label だけ入れる）。
+- それでも分からない項目は空欄（null か空の配列）にしたまま、先にカードを完成させて出す。空欄の項目はカードに表示されない。
 - 必ず埋める項目はない。分かった項目だけ入れれば、カードは表示される。呼び名が分からなければ name は null（カードでは「あなた」と表示される）。lede は分かったことから書き、何も分からなければ null にする。top_themes の件数は、メモリーにある取り組みをテーマごとに数えた数でよい。
 - 下の「項目」に沿ってJSONを作る。
 - 末尾の「カードのHTML」の `__DATA__` をそのJSONに置き換え、HTML全体を省略せずに出力する。
@@ -50,10 +52,10 @@
 - `first_chat` 最初の会話 `{"date":"5.8","topic":"20字以内"}`。日付が分からず年と月だけ分かる場合は、date を "2025.12" のように年と月で書く
 - `saved_memories` メモリーに保存されている記憶（保存済みの情報）の項目数。数えられる場合だけ入れる
 - `longest_chats` やりとりが長かった会話を長い順に最大4件 `[{"topic":"20字以内","turns":数字}]`（turns は記録で確認できたターン数）
-- `top_themes`取り組みをテーマ別に数えた上位最大5件 `[{"label":"8字以内","count":数字}]`。1件目がいちばん多いテーマ。複数テーマにまたがる取り組みは、それぞれに数える
+- `top_themes`取り組みをテーマ別に数えた上位最大5件 `[{"label":"8字以内","count":数字}]`。1件目がいちばん多いテーマ。件数を数えられない場合は count を省き、メモリーに書かれている主な取り組みの順に label だけ並べる。複数テーマにまたがる取り組みは、それぞれに数える
 - `time` 会話した時刻の集計（記録の日時が取れた場合のみ）`{"peak_hour":0〜23,"hours":[0時〜23時の件数24個],"total_chats":数字,"active_days":数字,"weekday_pct":平日の割合,"note":"集計方法と期間（30字以内）"}`
 - `shipped` 一般公開まで届いた制作物 `[{"tag":"英字の短い種類名","month":"MAY","title":"20字以内"}]`。2件以上あるときだけ入れる
-- `chapters` 1年を2〜4つの時期に分けた章 `[{"when":"MAY–JUN","title":"20字以内","items":["15字以内",…最大5件]}]`
+- `chapters` 1年を2〜4つの時期に分けた章 `[{"when":"MAY–JUN","title":"20字以内","items":["15字以内",…最大5件]}]`。時期が分からない場合は when を null にして、取り組みのまとまりごとに章を分ける
 - `faces` 利用者が名乗った役割・肩書き（最大6件、各10字以内）
 - `memory` `{"projects":覚えている取り組みの件数,"fields":分野の数,"fields_note":"分野名（30字以内）","rules":["利用者がAIに伝えた応答のこだわり（各15字以内、最大5件）"],"todo":これからやる・保留中と話したことの件数}`
 - `images_generated` null のままにする（利用者が自分で画像の一覧を数えて書き込む）
@@ -63,7 +65,7 @@
 カードを描く本体は、下のHTMLが読み込む `cards.js` にある。HTMLは短いが、これで完成形。`__DATA__` だけを置き換える。
 
 - 表示機能が外部のスクリプトを読み込めない場合（Claudeのアーティファクトなど）は、次のURLから `cards.js` の中身を取得し、`<script src="…cards.js"></script>` の代わりに `<script>` と `</script>` の間へそのまま入れる。
-  https://raw.githubusercontent.com/Wadeumix/ai-year-in-review/3d27c77fa54145613fcb37dbccf7435445da8d94/cards.js
+  https://raw.githubusercontent.com/Wadeumix/ai-year-in-review/caacfd6c82793915137dc159d91cbf968d1ed49d/cards.js
 
 ```html
 <!DOCTYPE html>
@@ -78,7 +80,7 @@
 <script type="application/json" id="yr-data">
 __DATA__
 </script>
-<script src="https://cdn.jsdelivr.net/gh/Wadeumix/ai-year-in-review@3d27c77fa54145613fcb37dbccf7435445da8d94/cards.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/Wadeumix/ai-year-in-review@caacfd6c82793915137dc159d91cbf968d1ed49d/cards.js"></script>
 </body>
 </html>
 ```
