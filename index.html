@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI YEAR IN REVIEW</title>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0A0D12;color:#E8EEF5;font-family:"Zen Kaku Gothic New",sans-serif}
+#paste{max-width:440px;margin:0 auto;padding:28px 16px;box-sizing:border-box}
+#paste b{display:block;font-family:"Chakra Petch",sans-serif;letter-spacing:.2em;color:#FFB020;font-size:12px}
+#paste h1{font-size:22px;margin:10px 0 8px}
+#paste p{color:#8B97A8;font-size:14px;line-height:1.8;margin:0}
+#paste textarea{width:100%;box-sizing:border-box;min-height:180px;margin-top:12px;background:#070A0E;color:#E8EEF5;border:1px solid #243041;border-radius:4px;padding:10px;font:12px/1.6 ui-monospace,Menlo,monospace}
+#paste button{margin-top:10px;font:inherit;font-weight:700;border:0;border-radius:4px;padding:10px 16px;background:#FFB020;color:#0A0D12;cursor:pointer}
+#paste .err{color:#FF7A7A;font-size:13px;margin-top:8px;min-height:1em}
+</style>
+</head>
+<body>
+<div id="paste" hidden>
+  <b>AI YEAR IN REVIEW</b>
+  <h1>振り返りデータを貼ってください</h1>
+  <p>AIが出したデータ（{ から } まで）を貼って「カードを作る」を押すと、カードが表示されます。データはこのページの中だけで使い、どこにも送りません。</p>
+  <textarea id="pin" spellcheck="false" aria-label="振り返りデータ"></textarea>
+  <button type="button" id="go">カードを作る</button>
+  <div class="err" id="err" role="status"></div>
+</div>
+<script>
+(function(){
+  function start(json){
+    var s=document.createElement("script");s.type="application/json";s.id="yr-data";s.textContent=json;document.body.appendChild(s);
+    var c=document.createElement("script");c.src="cards.js";document.body.appendChild(c);
+  }
+  function fromHash(){
+    var m=location.hash.match(/#data=([A-Za-z0-9_\-]+)/);if(!m)return null;
+    try{var b=m[1].replace(/-/g,"+").replace(/_/g,"/");while(b.length%4)b+="=";
+      var bin=atob(b),u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+      var t=new TextDecoder("utf-8").decode(u);JSON.parse(t);return t;}catch(e){return "";}
+  }
+  var h=fromHash();
+  if(h){start(h);return;}
+  var box=document.getElementById("paste");box.hidden=false;
+  if(h==="")document.getElementById("err").textContent="リンクのデータを読み取れませんでした。AIにデータ（{ から }）を出してもらい、ここに貼ってください。";
+  document.getElementById("go").onclick=function(){
+    var v=document.getElementById("pin").value,a=v.indexOf("{"),z=v.lastIndexOf("}");
+    var t=a>=0&&z>a?v.slice(a,z+1):v;
+    try{JSON.parse(t);}catch(e){document.getElementById("err").textContent="データを読み取れませんでした。{ から } までをそのまま貼ってください。";return;}
+    box.hidden=true;start(t);
+  };
+})();
+</script>
+</body>
+</html>
