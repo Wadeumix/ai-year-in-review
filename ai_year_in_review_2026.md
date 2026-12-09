@@ -47,7 +47,8 @@
 - `name`利用者の呼び名
 - `year`年（数字）
 - `lede`1年を表す一文（40字以内）
-- `first_chat` 最初の会話 `{"date":"5.8","topic":"20字以内"}`
+- `first_chat` 最初の会話 `{"date":"5.8","topic":"20字以内"}`。日付が分からず年と月だけ分かる場合は、date を "2025.12" のように年と月で書く
+- `saved_memories` メモリーに保存されている記憶（保存済みの情報）の項目数。数えられる場合だけ入れる
 - `longest_chats` やりとりが長かった会話を長い順に最大4件 `[{"topic":"20字以内","turns":数字}]`（turns は記録で確認できたターン数）
 - `top_themes`取り組みをテーマ別に数えた上位最大5件 `[{"label":"8字以内","count":数字}]`。1件目がいちばん多いテーマ。複数テーマにまたがる取り組みは、それぞれに数える
 - `time` 会話した時刻の集計（記録の日時が取れた場合のみ）`{"peak_hour":0〜23,"hours":[0時〜23時の件数24個],"total_chats":数字,"active_days":数字,"weekday_pct":平日の割合,"note":"集計方法と期間（30字以内）"}`
@@ -62,7 +63,7 @@
 カードを描く本体は、下のHTMLが読み込む `cards.js` にある。HTMLは短いが、これで完成形。`__DATA__` だけを置き換える。
 
 - 表示機能が外部のスクリプトを読み込めない場合（Claudeのアーティファクトなど）は、次のURLから `cards.js` の中身を取得し、`<script src="…cards.js"></script>` の代わりに `<script>` と `</script>` の間へそのまま入れる。
-  https://raw.githubusercontent.com/Wadeumix/ai-year-in-review/0040c9227898aa741ab5b92a9f2f41e8e2c716eb/cards.js
+  https://raw.githubusercontent.com/Wadeumix/ai-year-in-review/3d27c77fa54145613fcb37dbccf7435445da8d94/cards.js
 
 ```html
 <!DOCTYPE html>
@@ -77,7 +78,7 @@
 <script type="application/json" id="yr-data">
 __DATA__
 </script>
-<script src="https://cdn.jsdelivr.net/gh/Wadeumix/ai-year-in-review@0040c9227898aa741ab5b92a9f2f41e8e2c716eb/cards.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/Wadeumix/ai-year-in-review@3d27c77fa54145613fcb37dbccf7435445da8d94/cards.js"></script>
 </body>
 </html>
 ```
