@@ -62,7 +62,7 @@
 カードを描く本体は、下のHTMLが読み込む `cards.js` にある。HTMLは短いが、これで完成形。`__DATA__` だけを置き換える。
 
 - 表示機能が外部のスクリプトを読み込めない場合（Claudeのアーティファクトなど）は、次のURLから `cards.js` の中身を取得し、`<script src="…cards.js"></script>` の代わりに `<script>` と `</script>` の間へそのまま入れる。
-  https://raw.githubusercontent.com/Wadeumix/ai-year-in-review/v1.0.0/cards.js
+  https://raw.githubusercontent.com/Wadeumix/ai-year-in-review/0040c9227898aa741ab5b92a9f2f41e8e2c716eb/cards.js
 
 ```html
 <!DOCTYPE html>
@@ -77,7 +77,7 @@
 <script type="application/json" id="yr-data">
 __DATA__
 </script>
-<script src="https://cdn.jsdelivr.net/gh/Wadeumix/ai-year-in-review@v1.0.0/cards.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/Wadeumix/ai-year-in-review@0040c9227898aa741ab5b92a9f2f41e8e2c716eb/cards.js"></script>
 </body>
 </html>
 ```
