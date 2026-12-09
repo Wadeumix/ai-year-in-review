@@ -10,13 +10,12 @@
 - 最初に質問しない。入力フォーム、選択肢、確認画面も出さない。会話の記録を正確に集計できなくても、それを理由に止まらない。
 - メモリー（覚えている利用者の情報）と、参照できる過去の会話から、分かる範囲だけで材料を集める。
 - 分からない項目は空欄（null か空の配列）にしたまま、先にカードを完成させて出す。空欄の項目はカードに表示されないので、それで問題ない。
-- 【必須】の項目は、メモリーから作る。top_themes の件数は、メモリーにある取り組みをテーマごとに数えた数でよい。lede はメモリーをもとに書いてよい。
+- 必ず埋める項目はない。分かった項目だけ入れれば、カードは表示される。呼び名が分からなければ name は null（カードでは「あなた」と表示される）。lede は分かったことから書き、何も分からなければ null にする。top_themes の件数は、メモリーにある取り組みをテーマごとに数えた数でよい。
 - 下の「項目」に沿ってJSONを作る。
 - 末尾の「カードのHTML」の `__DATA__` をそのJSONに置き換え、HTML全体を省略せずに出力する。HTMLを表示できる機能（キャンバス、アーティファクトなど）があれば、そこに表示する。
 - HTML以外の部分（デザイン、文言、スクリプト）は変更しない。
 - 最後に「カードの上の『4枚を画像にして共有・保存』で4枚を保存できます。保存できない画面では、HTMLをファイルに保存してブラウザで開いてください」と案内する。
 - 案内のあとに一文だけ、「足したい情報があれば教えてください。カードを作り直します」と添える。質問を並べない。
-- メモリーに利用者の情報がほとんどなく【必須】の項目が作れない場合だけ、呼び名と、今年よく取り組んだことを、1回でまとめて聞く。
 
 ## 守ること
 - 推測で数字や事実を埋めない。確認できない項目は null か空の配列にする。0は書かない。
@@ -26,13 +25,13 @@
 - 記録のある月の数のような、1年の振り返りとして意味の薄い数字は使わない。
 - 件数を書いた項目は、並べる中身の数と件数を一致させる。
 
-## 項目（【必須】以外は、確認できたときだけ入れる）
-- `name`【必須】利用者の呼び名
-- `year`【必須】年（数字）
-- `lede`【必須】1年を表す一文（40字以内）
+## 項目（どれも、確認できたときだけ入れる）
+- `name`利用者の呼び名
+- `year`年（数字）
+- `lede`1年を表す一文（40字以内）
 - `first_chat` 最初の会話 `{"date":"5.8","topic":"20字以内"}`
 - `longest_chats` やりとりが長かった会話を長い順に最大4件 `[{"topic":"20字以内","turns":数字}]`（turns は記録で確認できたターン数）
-- `top_themes`【必須】取り組みをテーマ別に数えた上位最大5件 `[{"label":"8字以内","count":数字}]`。1件目がいちばん多いテーマ。複数テーマにまたがる取り組みは、それぞれに数える
+- `top_themes`取り組みをテーマ別に数えた上位最大5件 `[{"label":"8字以内","count":数字}]`。1件目がいちばん多いテーマ。複数テーマにまたがる取り組みは、それぞれに数える
 - `time` 会話した時刻の集計（記録の日時が取れた場合のみ）`{"peak_hour":0〜23,"hours":[0時〜23時の件数24個],"total_chats":数字,"active_days":数字,"weekday_pct":平日の割合,"note":"集計方法と期間（30字以内）"}`
 - `shipped` 一般公開まで届いた制作物 `[{"tag":"英字の短い種類名","month":"MAY","title":"20字以内"}]`。2件以上あるときだけ入れる
 - `chapters` 1年を2〜4つの時期に分けた章 `[{"when":"MAY–JUN","title":"20字以内","items":["15字以内",…最大5件]}]`
@@ -183,7 +182,7 @@ function wrapCard(inner,n,total,name,year){
 }
 
 function card1(d){
-  var h='<div class="k">AI YEAR IN REVIEW '+esc(d.year)+'</div><h1>'+esc(d.name)+'さんと<br><em>AI</em>の'+esc(d.year)+'年</h1><p class="lede">'+esc(d.lede)+'</p>';
+  var h='<div class="k">AI YEAR IN REVIEW '+esc(d.year)+'</div><h1>'+esc(d.name)+(d.name==="あなた"?"":"さん")+'と<br><em>AI</em>の'+esc(d.year)+'年</h1><p class="lede">'+esc(d.lede)+'</p>';
   var fc=d.first_chat&&d.first_chat.date&&d.first_chat.topic?d.first_chat:null;
   var lc=arr(d.longest_chats).filter(function(x){return x&&x.topic&&num(x.turns);}).slice(0,4);
   var cells=[];
@@ -216,12 +215,16 @@ function shipBlock(s){
 
 function card2(d,plan){
   var th=arr(d.top_themes).filter(function(x){return x&&x.label&&num(x.count);}).slice(0,5);
-  var h='<div class="k">YOUR TOP THEME</div><h2>今年いちばん向き合ったのは</h2>';
+  var h='';
+  if(th.length){
+  h+='<div class="k">YOUR TOP THEME</div><h2>今年いちばん向き合ったのは</h2>';
   h+='<div class="topg'+(th.length>1?'':' solo')+'"><div class="giant">'+esc(th[0].label)+'<small>'+esc(th[0].count)+'件の取り組みに登場</small></div>';
   if(th.length>1) h+='<div class="rank">'+th.slice(1).map(function(x,i){return '<div class="box"><b>'+(i+2)+'</b><span>'+esc(x.label)+'</span><i>'+esc(x.count)+'</i></div>';}).join("")+'</div>';
   h+='</div>';
-  if(plan.c2==="time") h+='<div class="sep"></div>'+timeBlock(d.time);
-  else if(plan.c2==="ship") h+='<div class="sep"></div>'+shipBlock(plan.ship);
+  }
+  var sep=th.length?'<div class="sep"></div>':'';
+  if(plan.c2==="time") h+=sep+timeBlock(d.time);
+  else if(plan.c2==="ship") h+=sep+shipBlock(plan.ship);
   return h;
 }
 
@@ -258,16 +261,15 @@ function plan(d){
 
 function validate(d){
   if(!d||typeof d!=="object") return "データの形が正しくありません。";
-  if(!d.name) return "name（呼び名）がありません。";
-  if(!num(Number(d.year))) return "year（年）がありません。";
-  var th=arr(d.top_themes).filter(function(x){return x&&x.label&&num(x.count);});
-  if(!th.length) return "top_themes（テーマ別の件数）が1件もありません。";
+  if(!d.name) d.name="あなた";
+  if(!num(Number(d.year))) d.year=new Date().getFullYear();
+  if(!d.lede) d.lede="AIと一緒に過ごした1年をまとめました。";
   return "";
 }
 
 function build(d){
   var p=plan(d), cards=[], c4=card4(d,p);
-  cards.push(card1(d)); cards.push(card2(d,p));
+  cards.push(card1(d)); var c2h=card2(d,p); if(c2h) cards.push(c2h);
   if(arr(d.chapters).filter(function(c){return c&&c.title;}).length>=2) cards.push(card3(d));
   if(!c4.empty) cards.push(c4.html);
   var total=cards.length;
