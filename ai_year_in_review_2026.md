@@ -26,7 +26,7 @@
 - 完成したHTMLは、チャット欄にコードとして貼って終わらせない。HTMLを画面として表示できる機能で開く。Claudeならアーティファクト、ChatGPTならキャンバス（canvas）、GeminiならCanvas、そのほかのAIなら同じ働きの機能を使う。
 - 表示できる機能がない場合だけ、HTMLファイルとして渡すか、HTML全文をコードとして出し、「.html として保存してブラウザで開いてください」と案内する。
 - HTML以外の部分（デザイン、文言、スクリプト）は変更しない。
-- 最後に「カードの上の『4枚を画像にして共有・保存』で4枚を保存できます。保存できない画面では、HTMLをファイルに保存してブラウザで開いてください」と案内する。
+- 最後に「カードの上の『画像にして共有・保存』で4枚を保存できます。保存できない画面では、HTMLをファイルに保存してブラウザで開いてください」と案内する。
 - 案内のあとに一文だけ、「足したい情報があれば教えてください。カードを作り直します」と添える。質問を並べない。
 
 ## 守ること
@@ -75,7 +75,7 @@
 カードを描く本体は、下のHTMLが読み込む `cards.js` にある。HTMLは短いが、これで完成形。`__DATA__` だけを置き換える。
 
 - 表示機能が外部のスクリプトを読み込めない場合（Claudeのアーティファクトなど）は、次のURLから `cards.js` の中身を取得し、`<script src="…cards.js"></script>` の代わりに `<script>` と `</script>` の間へそのまま入れる。
-  https://raw.githubusercontent.com/Wadeumix/ai-year-in-review/c87fb39d32836c76e2658a52a0c941ec58d3c423/cards.js
+  https://raw.githubusercontent.com/Wadeumix/ai-year-in-review/75df3a31a3d27e4465f85b19283427707c1791fd/cards.js
 
 ```html
 <!DOCTYPE html>
@@ -90,7 +90,7 @@
 <script type="application/json" id="yr-data">
 __DATA__
 </script>
-<script src="https://cdn.jsdelivr.net/gh/Wadeumix/ai-year-in-review@c87fb39d32836c76e2658a52a0c941ec58d3c423/cards.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/Wadeumix/ai-year-in-review@75df3a31a3d27e4465f85b19283427707c1791fd/cards.js"></script>
 </body>
 </html>
 ```
