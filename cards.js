@@ -101,7 +101,8 @@ function card4(d,plan){
   if(t.length) h+='<div class="tg'+(t.length>4||!faces.length&&t.length>4?' dense':'')+'">'+t.join("")+'</div>';
   var sg=d.strength;
   if(sg&&sg.title){
-    h+='<div class="stb"><small>YOUR STRENGTH</small><h3>'+esc(sg.title)+'</h3>';
+    var stt=String(sg.title).replace(/^あなたの強みは[、,]?\s*/,"").replace(/[。.]$/,"");
+    h+='<div class="stb"><small>YOUR STRENGTH</small><h3>あなたの強みは、'+esc(stt)+'</h3>';
     var pts=arr(sg.points).filter(Boolean).slice(0,3);
     if(pts.length) h+='<ul>'+pts.map(function(x){return '<li>'+esc(x)+'</li>';}).join("")+'</ul>';
     var rr=[];
