@@ -74,8 +74,10 @@
 
 カードを描く本体は、下のHTMLが読み込む `cards.js` にある。HTMLは短いが、これで完成形。`__DATA__` だけを置き換える。
 
-- 表示機能が外部のスクリプトを読み込めない場合（Claudeのアーティファクトなど）は、次のURLから `cards.js` の中身を取得し、`<script src="…cards.js"></script>` の代わりに `<script>` と `</script>` の間へそのまま入れる。
+- キャンバス（ChatGPT・Gemini）やアーティファクト（Claude）など、AIの画面の中に表示するときは、外部の部品を読み込めないことが多い（読み込めないと画面が真っ白になる）。そのため、必ず次のURLから `cards.js` の中身を取得し、`<script src="…cards.js"></script>` の代わりに `<script>` と `</script>` の間へ、省略せずそのまま入れる。
   https://raw.githubusercontent.com/Wadeumix/ai-year-in-review/7640754d2a08d72a18cf687af4760c3374e481bd/cards.js
+- HTMLファイルとして渡すときは、`<script src>` のままでよい。
+- 2つ目の `<script>`（読み込めなかったときの案内）は消さない。
 
 ```html
 <!DOCTYPE html>
@@ -86,11 +88,14 @@
 <title>AI YEAR IN REVIEW</title>
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
 </head>
-<body>
+<body style="margin:0;background:#0A0D12;color:#E8EEF5">
 <script type="application/json" id="yr-data">
 __DATA__
 </script>
 <script src="https://cdn.jsdelivr.net/gh/Wadeumix/ai-year-in-review@7640754d2a08d72a18cf687af4760c3374e481bd/cards.js"></script>
+<script>
+setTimeout(function(){if(document.getElementById("grid"))return;var p=document.createElement("p");p.style.cssText="max-width:420px;margin:40px auto;padding:0 20px;line-height:1.8;font-size:15px;font-family:sans-serif";p.textContent="カードの部品を読み込めませんでした。この画面では外部の部品が使えない可能性があります。このHTMLを「.html」で保存してブラウザで開くか、AIに「cards.jsの中身をHTMLに直接入れて作り直して」と送ってください。";document.body.appendChild(p);},3000);
+</script>
 </body>
 </html>
 ```
