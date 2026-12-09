@@ -29,6 +29,7 @@ function card1(d){
   var cells=[];
   if(fc) cells.push('<div class="box"><small>最初の会話</small><b>'+esc(fc.date)+'</b><span>'+esc(fc.topic)+'</span></div>');
   if(lc.length) cells.push('<div class="box"><small>いちばん長く話した会話</small><b class="hot">'+esc(lc[0].turns)+'<i>ターン</i></b><span>'+esc(lc[0].topic)+'</span></div>');
+  else if(num(d.saved_memories)) cells.push('<div class="box"><small>AIが覚えている記憶</small><b class="hot">'+esc(d.saved_memories)+'<i>件</i></b><span>メモリーに保存されている、あなたの情報</span></div>');
   if(cells.length) h+='<div class="pair'+(cells.length===1?' one':'')+'">'+cells.join("")+'</div>';
   if(lc.length>1){
     h+='<div class="rk">'+lc.slice(1).map(function(x,i){return '<div class="box"><b>'+(i+2)+'</b><span>'+esc(x.topic)+'</span><i>'+esc(x.turns)+'</i></div>';}).join("")+'</div>';
@@ -104,6 +105,8 @@ function cut(v,n){v=String(v==null?"":v).trim();return v.length>n?v.slice(0,n-1)
 function normalize(d){
   d.name=d.name?cut(d.name,10):d.name; d.lede=d.lede?cut(d.lede,48):d.lede;
   if(d.first_chat&&d.first_chat.topic) d.first_chat.topic=cut(d.first_chat.topic,20);
+  if(d.first_chat&&d.first_chat.date) d.first_chat.date=cut(d.first_chat.date,8);
+  d.saved_memories=Number(d.saved_memories)||null;
   d.longest_chats=arr(d.longest_chats).slice(0,4).map(function(x){return x&&{topic:cut(x.topic,20),turns:x.turns};});
   d.top_themes=arr(d.top_themes).slice(0,5).map(function(x){return x&&{label:cut(x.label,8),count:x.count};});
   d.shipped=arr(d.shipped).map(function(x){return x&&{tag:cut(x.tag,14),month:cut(x.month,3),title:cut(x.title,20)};});
