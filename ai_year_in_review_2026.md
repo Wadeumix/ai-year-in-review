@@ -33,6 +33,14 @@
 - 記録のある月の数のような、1年の振り返りとして意味の薄い数字は使わない。
 - 件数を書いた項目は、並べる中身の数と件数を一致させる。
 
+## レイアウトのルール（スマホ縦向き専用）
+- カードはスマホ縦向き専用。1枚は幅1080×高さ1350px（4:5）で固定し、縦1列に並べる。横並びやPC向けの配置にしない。
+- カードのHTML・CSS・JavaScriptを作り直さない。要素、セクション、装飾を足したり消したりしない。置き換えるのは `__DATA__` だけ。
+- 文字はすべて、項目に書いた字数の上限以内にする。収まらない場合は、言い換えて短くする（途中で切らない）。
+- 項目の件数の上限を守る（長い会話は4件、テーマは5件、章は4つ、章の中身は5件、顔は6件、こだわりは5件まで）。
+- テンプレートには、はみ出しを防ぐ仕組み（長すぎる文字の省略、大きな見出しの自動縮小、カードの中身全体の自動縮小）が入っている。これを外さない。
+- 表示を確認できる場合は、文字や枠がカードの外にはみ出していないかを見て、はみ出していれば文章を短くして出し直す。
+
 ## 項目（どれも、確認できたときだけ入れる）
 - `name`利用者の呼び名
 - `year`年（数字）
@@ -59,12 +67,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
 body{margin:0;background:#0A0D12;color:#E8EEF5;font-family:"Zen Kaku Gothic New",sans-serif;font-size:15px;line-height:1.7}
-.bar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:14px 20px;background:#0A0D12;border-bottom:1px solid #243041}
-.bar b{font-family:"Chakra Petch";letter-spacing:.2em;color:#FFB020;font-size:13px;margin-right:auto}
+.bar{max-width:440px;margin:0 auto;box-sizing:border-box;position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:14px 20px;background:#0A0D12;border-bottom:1px solid #243041}
+.bar b{font-family:"Chakra Petch";letter-spacing:.2em;color:#FFB020;font-size:12px;width:100%}
 button{font:inherit;font-weight:700;cursor:pointer;border-radius:4px;padding:8px 14px;border:1px solid #FFB020;background:#FFB020;color:#0A0D12}
 button.ghost{background:transparent;color:#E8EEF5;border-color:#243041}
 .st{font-size:13px;color:#35C8FF;width:100%}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px;padding:20px;max-width:1200px;margin:0 auto}
+.grid{display:flex;flex-direction:column;gap:16px;padding:16px;max-width:440px;margin:0 auto}
 .frame{position:relative;width:100%;aspect-ratio:1080/1350;overflow:hidden;border:1px solid #243041;border-radius:4px}
 .frame>.card{position:absolute;left:0;top:0;transform-origin:0 0}
 .modal{position:fixed;inset:0;background:rgba(5,7,10,.88);display:none;align-items:center;justify-content:center;padding:16px;z-index:10}
@@ -78,7 +86,7 @@ button.ghost{background:transparent;color:#E8EEF5;border-color:#243041}
 </style>
 <style>
 /* ===== カード本体：1080×1350 ===== */
-.card{width:1080px;height:1350px;position:relative;overflow:hidden;padding:84px 80px 0;color:#E8EEF5;font-family:"Zen Kaku Gothic New",sans-serif;font-feature-settings:"palt";line-height:1.5;
+.card{width:1080px;height:1350px;position:relative;overflow:hidden;padding:0;color:#E8EEF5;font-family:"Zen Kaku Gothic New",sans-serif;font-feature-settings:"palt";line-height:1.5;
  background:radial-gradient(900px 600px at 100% 0%,#13202E 0%,rgba(19,32,46,0) 70%),#0A0D12}
 .card *{margin:0;padding:0;box-sizing:border-box}
 .card .k{font-family:"Chakra Petch",sans-serif;font-size:22px;letter-spacing:.24em;color:#FFB020}
@@ -158,6 +166,18 @@ button.ghost{background:transparent;color:#E8EEF5;border-color:#243041}
 .card .tg.dense{gap:12px;margin-top:30px}
 .card .tg.dense .box{padding:16px 22px}
 .card .tg.dense b{font-size:56px}
+/* はみ出し防止 */
+.card .cbody{position:absolute;left:80px;right:80px;top:84px;bottom:140px;overflow:hidden}
+.card .cbody>.fitbox{transform-origin:0 0}
+.card,.card *{overflow-wrap:anywhere;word-break:normal}
+.card .lede{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.card .pair span,.card .crow p,.card .tg p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.card .rk span,.card .rank span,.card .sg h3,.card .tiles span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.card .crow h3{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card .rk div>*,.card .rank div>*,.card .crow>*,.card .topg>*,.card .tg>*,.card .tiles>*,.card .pair>*{min-width:0}
+.card .giant{white-space:nowrap;overflow:hidden}
+.card .giant small{white-space:normal}
+.card .chips{max-height:132px;overflow:hidden}
 </style></head>
 <body>
 <!-- ▼ AIはこのJSONだけを書き換える ▼ -->
@@ -186,7 +206,7 @@ function num(v){return typeof v==="number"&&isFinite(v)&&v>0;}
 function arr(v){return Array.isArray(v)?v:[];}
 
 function wrapCard(inner,n,total,name,year){
-  return '<div class="card">'+inner+'<div class="foot"><span>YEAR IN REVIEW '+esc(year)+' · '+esc(name)+'</span><span><b>'+n+'</b> / '+total+'</span></div></div>';
+  return '<div class="card"><div class="cbody"><div class="fitbox">'+inner+'</div></div><div class="foot"><span>YEAR IN REVIEW '+esc(year)+' · '+esc(name)+'</span><span><b>'+n+'</b> / '+total+'</span></div></div>';
 }
 
 function card1(d){
@@ -267,11 +287,32 @@ function plan(d){
   return p;
 }
 
+function cut(v,n){v=String(v==null?"":v).trim();return v.length>n?v.slice(0,n-1)+"…":v;}
+function normalize(d){
+  d.name=d.name?cut(d.name,10):d.name; d.lede=d.lede?cut(d.lede,48):d.lede;
+  if(d.first_chat&&d.first_chat.topic) d.first_chat.topic=cut(d.first_chat.topic,20);
+  d.longest_chats=arr(d.longest_chats).slice(0,4).map(function(x){return x&&{topic:cut(x.topic,20),turns:x.turns};});
+  d.top_themes=arr(d.top_themes).slice(0,5).map(function(x){return x&&{label:cut(x.label,8),count:x.count};});
+  d.shipped=arr(d.shipped).map(function(x){return x&&{tag:cut(x.tag,14),month:cut(x.month,3),title:cut(x.title,20)};});
+  d.chapters=arr(d.chapters).slice(0,4).map(function(c){return c&&{when:cut(c.when,9),title:cut(c.title,20),items:arr(c.items).slice(0,5).map(function(i){return cut(i,15);})};});
+  d.faces=arr(d.faces).slice(0,6).map(function(f){return cut(f,10);});
+  if(d.memory){d.memory.fields_note=d.memory.fields_note?cut(d.memory.fields_note,30):d.memory.fields_note;d.memory.rules=arr(d.memory.rules).slice(0,5).map(function(r){return cut(r,15);});}
+  return d;
+}
+function fitAll(){
+  document.querySelectorAll(".card").forEach(function(card){
+    var g=card.querySelector(".giant");
+    if(g){g.style.fontSize="";var fs=104;while(g.scrollWidth>g.clientWidth&&fs>40){fs-=4;g.style.fontSize=fs+"px";}}
+    var cb=card.querySelector(".cbody"),fb=card.querySelector(".fitbox");
+    if(cb&&fb){fb.style.transform="";var h=fb.scrollHeight,max=cb.clientHeight;if(h>max)fb.style.transform="scale("+(max/h)+")";fb.style.width=h>max?(100*h/max)+"%":"";}
+  });
+}
 function validate(d){
   if(!d||typeof d!=="object") return "データの形が正しくありません。";
   if(!d.name) d.name="あなた";
   if(!num(Number(d.year))) d.year=new Date().getFullYear();
   if(!d.lede) d.lede="AIと一緒に過ごした1年をまとめました。";
+  normalize(d);
   return "";
 }
 
@@ -320,7 +361,7 @@ document.getElementById("mclose").onclick=function(){modal.classList.remove("on"
 document.getElementById("printPdf").onclick=function(){var pa=document.getElementById("printArea");pa.innerHTML="";grid.querySelectorAll(".card").forEach(function(c){var k=c.cloneNode(true);k.style.transform="none";pa.appendChild(k);});try{window.print();}catch(e){say("この画面では印刷を開けません。HTMLをファイルに保存し、ブラウザで開いてください。");}};
 try{D=JSON.parse(document.getElementById("yr-data").textContent);}catch(e){say("データ（yr-data）の形が正しくありません。");return;}
 var er=validate(D);if(er){say(er);return;}
-build(D);if(document.fonts)document.fonts.ready.then(fit);
+build(D);fitAll();if(document.fonts)document.fonts.ready.then(function(){fitAll();fit();});
 })();
 </script>
 </body>
