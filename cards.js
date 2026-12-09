@@ -56,12 +56,12 @@ function shipBlock(s){
 }
 
 function card2(d,plan){
-  var th=arr(d.top_themes).filter(function(x){return x&&x.label&&num(x.count);}).slice(0,5);
+  var th=arr(d.top_themes).filter(function(x){return x&&x.label;}).slice(0,5);var hasN=th.length&&th.every(function(x){return num(x.count);});
   var h='';
   if(th.length){
   h+='<div class="k">YOUR TOP THEME</div><h2>今年いちばん向き合ったのは</h2>';
-  h+='<div class="topg'+(th.length>1?'':' solo')+'"><div class="giant">'+esc(th[0].label)+'<small>'+esc(th[0].count)+'件の取り組みに登場</small></div>';
-  if(th.length>1) h+='<div class="rank">'+th.slice(1).map(function(x,i){return '<div class="box"><b>'+(i+2)+'</b><span>'+esc(x.label)+'</span><i>'+esc(x.count)+'</i></div>';}).join("")+'</div>';
+  h+='<div class="topg'+(th.length>1?'':' solo')+'"><div class="giant">'+esc(th[0].label)+'<small>'+(hasN?esc(th[0].count)+'件の取り組みに登場':'いちばん多く話したテーマ')+'</small></div>';
+  if(th.length>1) h+='<div class="rank">'+th.slice(1).map(function(x,i){return '<div class="box"><b>'+(i+2)+'</b><span>'+esc(x.label)+'</span><i>'+(hasN?esc(x.count):'')+'</i></div>';}).join("")+'</div>';
   h+='</div>';
   }
   var sep=th.length?'<div class="sep"></div>':'';
